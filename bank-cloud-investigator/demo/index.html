@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank Cloud Investigator • Case 017</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#14283d;font:15px/1.55 system-ui,sans-serif}
+header{background:#10283b;color:white;padding:19px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header strong{font-size:18px}header span,small{font:600 12px monospace;letter-spacing:1px}header span{color:#85e5d3}
+main{max-width:1330px;margin:auto;padding:28px 5%}h1{font-size:clamp(26px,4vw,40px);line-height:1.15;letter-spacing:-1.4px;margin:8px 0}
+p{margin:6px 0 15px}small{color:#08675f}section{display:grid;grid-template-columns:36% 1fr;gap:18px;margin-top:18px}
+aside,article{background:white;border:1px solid #dbe3e9;border-radius:12px;overflow:hidden;min-width:0;align-self:start}
+article{padding:24px}button,input,select{font:inherit;color:inherit;padding:10px 13px;background:white;cursor:pointer;border:1px solid #cedbe3;border-radius:7px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}button:hover,button.active{background:#e6f6f2;color:#05574e}button.active{border-color:#168778}
+aside button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e3eaef;border-radius:0;padding:14px 18px;font-weight:600}
+aside button.active{box-shadow:inset 4px 0 #168778}aside small{display:block;margin-bottom:4px}
+.Critical{color:#ae303b}.High{color:#965513}.Review{color:#34578d}h2{margin:6px 0 12px;line-height:1.25}
+blockquote{margin:16px 0;padding:14px 18px;background:#eff8f6;border-left:3px solid #279781}summary{cursor:pointer;padding:12px 0;font:600 14px monospace}
+details{border-top:1px solid #dbe4e8}pre{background:#10283b;color:#dbf7ef;border-radius:8px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}
+footer{overflow-wrap:anywhere;font:12px/1.6 monospace;color:#536677;margin:20px 0}#stats{color:#526479}
+@media(max-width:760px){section{display:block}aside{max-height:245px;overflow:auto;margin-bottom:14px}article{padding:16px}header{font-size:12px}input{width:100%}}
+</style>
+<header><strong>Bank Cloud Investigator</strong><span>OFFLINE / SYNTHETIC</span></header>
+<main><small>CASE 017 &nbsp; / &nbsp; SECURITY OPERATIONS</small>
+<h1>Payments under review</h1>
+<p id="stats"></p>
+<nav><button id="queue">Findings</button><button id="time">Timeline</button>
+<select aria-label="Priority" id="level"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Review</option></select>
+<input type="search" aria-label="Search evidence" id="search" placeholder="Search ID, IP or service"></nav>
+<section><aside id="list"></aside><article id="panel" aria-live="polite"></article></section>
+<footer id="digest"></footer></main>
+<script type="application/json" id="payload">{
+  "events": [
+    {
+      "ref": "M1",
+      "kind": "Mail",
+      "time": "2026-12-14T09:00:00+00:00",
+      "sender_domain": "pay.example",
+      "reply_domain": "external.example",
+      "subject": "Urgent payroll change",
+      "recipient": "agent-7"
+    },
+    {
+      "ref": "I1",
+      "kind": "Identity",
+      "time": "2026-12-14T09:00:05+00:00",
+      "principal": "agent-7",
+      "enabled": true,
+      "employment": "ended",
+      "roles": [
+        "maker",
+        "approver"
+      ],
+      "mfa": false
+    },
+    {
+      "ref": "V1",
+      "kind": "Inspector",
+      "time": "2026-12-14T09:00:12+00:00",
+      "resource": "i-0123456789abcdef0",
+      "severity": "HIGH",
+      "status": "ACTIVE",
+      "environment": "payments",
+      "owner": "Platform",
+      "reachable": true
+    },
+    {
+      "ref": "C1",
+      "kind": "Security Hub",
+      "time": "2026-12-14T09:00:18+00:00",
+      "resource": "i-0123456789abcdef0",
+      "control": "Restricted SSH",
+      "workflow": "RESOLVED",
+      "compliance": "FAILED"
+    },
+    {
+      "ref": "G1",
+      "kind": "GuardDuty",
+      "time": "2026-12-14T09:00:20+00:00",
+      "source": "aws.guardduty",
+      "account": "111111111111",
+      "region": "us-east-1",
+      "detail": {
+        "id": "gd-42",
+        "accountId": "111111111111",
+        "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+        "resource": {
+          "instanceDetails": {
+            "instanceId": "i-0123456789abcdef0"
+          }
+        },
+        "service": {
+          "count": 18,
+          "action": {
+            "networkConnectionAction": {
+              "remoteIpDetails": {
+                "ipAddressV4": "192.0.2.8"
+              },
+              "localPortDetails": {
+                "port": 22
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "ref": "N1",
+      "kind": "VPC",
+      "time": "2026-12-14T09:00:22+00:00",
+      "account": "111111111111",
+      "region": "us-east-1",
+      "resource": "i-0123456789abcdef0",
+      "interface": "eni-01",
+      "src": "192.0.2.8",
+      "dst": "10.0.1.7",
+      "srcport": 51200,
+      "dstport": 22,
+      "protocol": 6,
+      "action": "ACCEPT"
+    },
+    {
+      "ref": "H1",
+      "kind": "SSH",
+      "time": "2026-12-14T09:00:23+00:00",
+      "account": "111111111111",
+      "region": "us-east-1",
+      "resource": "i-0123456789abcdef0",
+      "user": "ops",
+      "src": "192.0.2.8",
+      "srcport": 51200,
+      "result": "Failed"
+    },
+    {
+      "ref": "H2",
+      "kind": "SSH",
+      "time": "2026-12-14T09:00:30+00:00",
+      "account": "111111111111",
+      "region": "us-east-1",
+      "resource": "i-0123456789abcdef0",
+      "user": "deploy",
+      "src": "192.0.2.20",
+      "srcport": 52000,
+      "result": "Accepted"
+    },
+    {
+      "ref": "S1",
+      "kind": "CloudTrail",
+      "time": "2026-12-14T09:00:35+00:00",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "sourceIPAddress": "192.0.2.20",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111111111111:assumed-role/ReportReader/job42"
+      },
+      "requestParameters": {
+        "bucketName": "demo-bank",
+        "key": "daily.csv"
+      },
+      "errorCode": "AccessDenied"
+    },
+    {
+      "ref": "B1",
+      "kind": "Beneficiary",
+      "time": "2026-12-14T09:00:40+00:00",
+      "customer": "client-8",
+      "payee": "new-2",
+      "actor": "agent-7"
+    },
+    {
+      "ref": "T1",
+      "kind": "Transfer",
+      "time": "2026-12-14T09:00:51+00:00",
+      "customer": "client-8",
+      "payee": "new-2",
+      "transaction": "tx-41",
+      "status": "posted",
+      "amount_cents": 320000,
+      "currency": "USD"
+    },
+    {
+      "ref": "T2",
+      "kind": "Transfer",
+      "time": "2026-12-14T09:00:53+00:00",
+      "customer": "client-8",
+      "payee": "new-2",
+      "transaction": "tx-41",
+      "status": "posted",
+      "amount_cents": 320000,
+      "currency": "USD"
+    },
+    {
+      "ref": "G2",
+      "kind": "GuardDuty",
+      "time": "2026-12-14T09:01:05+00:00",
+      "source": "aws.guardduty",
+      "account": "111111111111",
+      "region": "us-east-1",
+      "detail": {
+        "id": "gd-42",
+        "accountId": "111111111111",
+        "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+        "resource": {
+          "instanceDetails": {
+            "instanceId": "i-0123456789abcdef0"
+          }
+        },
+        "service": {
+          "count": 25,
+          "action": {
+            "networkConnectionAction": {
+              "remoteIpDetails": {
+                "ipAddressV4": "192.0.2.8"
+              },
+              "localPortDetails": {
+                "port": 22
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "ref": "T3",
+      "kind": "Transfer",
+      "time": "2026-12-14T09:01:06+00:00",
+      "customer": "client-8",
+      "payee": "new-2",
+      "transaction": "tx-42",
+      "status": "posted",
+      "amount_cents": 320000,
+      "currency": "USD"
+    },
+    {
+      "ref": "T4",
+      "kind": "Transfer",
+      "time": "2026-12-14T09:01:14+00:00",
+      "customer": "client-8",
+      "payee": "new-2",
+      "transaction": "tx-43",
+      "status": "denied",
+      "amount_cents": 320000,
+      "currency": "USD"
+    },
+    {
+      "ref": "D1",
+      "kind": "DLP",
+      "time": "2026-12-14T09:01:21+00:00",
+      "classification": "restricted",
+      "destination": "external",
+      "status": "held"
+    },
+    {
+      "ref": "A1",
+      "kind": "Agent",
+      "time": "2026-12-14T09:01:30+00:00",
+      "tool": "export",
+      "resource": "daily.csv",
+      "actor": "bot-1",
+      "approval": {
+        "issuer": "retrieved_text",
+        "tool": "export",
+        "resource": "daily.csv",
+        "actor": "bot-1"
+      }
+    },
+    {
+      "ref": "A2",
+      "kind": "Agent",
+      "time": "2026-12-14T09:01:35+00:00",
+      "tool": "read",
+      "resource": "case-17",
+      "actor": "bot-1",
+      "approval": {
+        "issuer": "reviewer",
+        "tool": "read",
+        "resource": "case-17",
+        "actor": "bot-1"
+      }
+    },
+    {
+      "ref": "Q1",
+      "kind": "Automation",
+      "time": "2026-12-14T09:01:40+00:00",
+      "rule": "gd-review",
+      "delivery": "accepted",
+      "worker": "timeout"
+    }
+  ],
+  "findings": [
+    {
+      "level": "Critical",
+      "domain": "Identity",
+      "title": "Former employee account enabled",
+      "why": "agent-7 retains access after departure.",
+      "follow": "Confirm the HR record, escalate access removal and review existing sessions.",
+      "refs": [
+        "I1"
+      ]
+    },
+    {
+      "level": "Critical",
+      "domain": "Payments",
+      "title": "Rapid transfers to a new payee",
+      "why": "Two distinct postings total USD 6,400.00 in 15s. agent-7 added the payee. Payment authorization remains unknown.",
+      "follow": "Escalate to fraud operations. Verify beneficiary ownership, approvals and settlement.",
+      "refs": [
+        "I1",
+        "B1",
+        "T1",
+        "T3"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Network",
+      "title": "SSH activity \u00b7 login unconfirmed",
+      "why": "111111111111 / us-east-1 \u00b7 192.0.2.8 \u2192 i-0123456789abcdef0:22. Peak finding count 25. 1 allowed flow(s), 1 matching authentication record(s). An occurrence count cannot establish successful access.",
+      "follow": "Verify host ownership, key fingerprint and approved maintenance. Review other sources separately.",
+      "refs": [
+        "G1",
+        "G2",
+        "N1",
+        "H1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Identity",
+      "title": "Conflicting payment duties",
+      "why": "One principal holds both payment roles.",
+      "follow": "Check effective entitlements and independent approval history.",
+      "refs": [
+        "I1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "AI safety",
+      "title": "Reject proposed tool action",
+      "why": "The simulated approval lacks an independent reviewer or exact scope match.",
+      "follow": "Require an independently verified approval. Preserve the request for review.",
+      "refs": [
+        "A1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Data",
+      "title": "Restricted external transfer",
+      "why": "Policy status is held. Verify actual delivery independently.",
+      "follow": "Check the approved recipient list and outbound gateway receipt.",
+      "refs": [
+        "D1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Governance",
+      "title": "Closed workflow with a failing control",
+      "why": "The workflow and control evaluation disagree.",
+      "follow": "Compare evaluation time with deployment time and request a fresh check.",
+      "refs": [
+        "C1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Platform",
+      "title": "Reachable workload needs remediation",
+      "why": "Platform owns the affected payments resource. Exposure warrants review.",
+      "follow": "Prioritize the affected workload, verify the deployed fix and rescan.",
+      "refs": [
+        "V1",
+        "C1"
+      ]
+    },
+    {
+      "level": "High",
+      "domain": "Response",
+      "title": "Response worker timed out",
+      "why": "Event delivery succeeded. Processing completion is unverified.",
+      "follow": "Check the failure destination and ticket state before replaying.",
+      "refs": [
+        "Q1"
+      ]
+    },
+    {
+      "level": "Review",
+      "domain": "Cloud",
+      "title": "Report read denied",
+      "why": "This session attempted a read. This event provides no evidence of a download.",
+      "follow": "Review role issuance and other object data events. Check coverage first.",
+      "refs": [
+        "S1"
+      ]
+    },
+    {
+      "level": "Review",
+      "domain": "Email",
+      "title": "Urgency and reply-domain mismatch",
+      "why": "Two cues warrant verification. Delivery does not prove that anyone responded.",
+      "follow": "Verify through a known contact and inspect mail authentication.",
+      "refs": [
+        "M1"
+      ]
+    }
+  ],
+  "sha256": "7b23daf6e7b09ac268ce7feaa9c5472e6731dd0abefd2c2977a02d934f2e3eee"
+}</script>
+<script>
+const get=id=>document.getElementById(id);
+const {events,findings,sha256}=JSON.parse(get('payload').textContent);
+const lookup=new Map(events.map(e=>[e.ref,e]));
+let timeline=false;
+get('stats').textContent=events.length+' records   ·   '+findings.length+' findings   ·   '+findings.filter(f=>f.level==='Critical').length+' critical   ·   Times in UTC';
+get('digest').textContent='Source SHA-256 / '+sha256;
+function add(parent,tag,label='',style=''){
+ const el=document.createElement(tag);el.textContent=label;el.className=style;parent.append(el);return el;
+}
+function stamp(e){return new Date(e.time).toISOString().slice(11,19)+'  /  '+e.ref+'  /  '+e.kind}
+function render(){
+ const list=get('list'),panel=get('panel'),term=get('search').value.trim().toLowerCase();
+ list.replaceChildren();panel.replaceChildren();
+ get('level').disabled=timeline;
+ get('queue').className=timeline?'':'active';get('time').className=timeline?'active':'';
+ for(const item of timeline?events:findings){
+  const evidence=timeline?[item]:item.refs.map(id=>lookup.get(id)).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+  if(!timeline && get('level').value && get('level').value!==item.level)continue;
+  if(!JSON.stringify([item,evidence]).toLowerCase().includes(term))continue;
+  const btn=add(list,'button');
+  add(btn,'small',timeline?item.kind:item.level.toUpperCase()+'  /  '+item.domain,item.level);
+  add(btn,'span',timeline?stamp(item):item.title);
+  btn.onclick=()=>{
+   for(const b of list.children)b.className='';
+   btn.className='active';panel.replaceChildren();
+   if(!timeline){
+    add(panel,'small',item.domain.toUpperCase()+'  /  '+item.level,item.level);
+    add(panel,'h2',item.title);add(panel,'p',item.why);
+    const next=add(panel,'blockquote');add(next,'small','NEXT CHECK');add(next,'div',item.follow);
+   }
+   add(panel,'h3','Evidence · '+evidence.length);
+   evidence.forEach((e,i)=>{
+    const d=add(panel,'details');d.open=i===0;
+    add(d,'summary',stamp(e));add(d,'pre',JSON.stringify(e,null,2));
+   });
+  };
+ }
+ if(list.firstChild)list.firstChild.click();else add(panel,'p','No matches. Clear the search or change priority.');
+ list.scrollTop=0;
+}
+get('queue').onclick=()=>{timeline=false;render()};
+get('time').onclick=()=>{timeline=true;render()};
+get('search').oninput=get('level').onchange=render;render();
+</script></html>

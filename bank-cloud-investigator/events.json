@@ -1,0 +1,258 @@
+[
+  {
+    "ref": "M1",
+    "kind": "Mail",
+    "time": "2026-12-14T09:00:00+00:00",
+    "sender_domain": "pay.example",
+    "reply_domain": "external.example",
+    "subject": "Urgent payroll change",
+    "recipient": "agent-7"
+  },
+  {
+    "ref": "I1",
+    "kind": "Identity",
+    "time": "2026-12-14T09:00:05+00:00",
+    "principal": "agent-7",
+    "enabled": true,
+    "employment": "ended",
+    "roles": [
+      "maker",
+      "approver"
+    ],
+    "mfa": false
+  },
+  {
+    "ref": "V1",
+    "kind": "Inspector",
+    "time": "2026-12-14T09:00:12+00:00",
+    "resource": "i-0123456789abcdef0",
+    "severity": "HIGH",
+    "status": "ACTIVE",
+    "environment": "payments",
+    "owner": "Platform",
+    "reachable": true
+  },
+  {
+    "ref": "C1",
+    "kind": "Security Hub",
+    "time": "2026-12-14T09:00:18+00:00",
+    "resource": "i-0123456789abcdef0",
+    "control": "Restricted SSH",
+    "workflow": "RESOLVED",
+    "compliance": "FAILED"
+  },
+  {
+    "ref": "G1",
+    "kind": "GuardDuty",
+    "time": "2026-12-14T09:00:20+00:00",
+    "source": "aws.guardduty",
+    "account": "111111111111",
+    "region": "us-east-1",
+    "detail": {
+      "id": "gd-42",
+      "accountId": "111111111111",
+      "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+      "resource": {
+        "instanceDetails": {
+          "instanceId": "i-0123456789abcdef0"
+        }
+      },
+      "service": {
+        "count": 18,
+        "action": {
+          "networkConnectionAction": {
+            "remoteIpDetails": {
+              "ipAddressV4": "192.0.2.8"
+            },
+            "localPortDetails": {
+              "port": 22
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "ref": "N1",
+    "kind": "VPC",
+    "time": "2026-12-14T09:00:22+00:00",
+    "account": "111111111111",
+    "region": "us-east-1",
+    "resource": "i-0123456789abcdef0",
+    "interface": "eni-01",
+    "src": "192.0.2.8",
+    "dst": "10.0.1.7",
+    "srcport": 51200,
+    "dstport": 22,
+    "protocol": 6,
+    "action": "ACCEPT"
+  },
+  {
+    "ref": "H1",
+    "kind": "SSH",
+    "time": "2026-12-14T09:00:23+00:00",
+    "account": "111111111111",
+    "region": "us-east-1",
+    "resource": "i-0123456789abcdef0",
+    "user": "ops",
+    "src": "192.0.2.8",
+    "srcport": 51200,
+    "result": "Failed"
+  },
+  {
+    "ref": "H2",
+    "kind": "SSH",
+    "time": "2026-12-14T09:00:30+00:00",
+    "account": "111111111111",
+    "region": "us-east-1",
+    "resource": "i-0123456789abcdef0",
+    "user": "deploy",
+    "src": "192.0.2.20",
+    "srcport": 52000,
+    "result": "Accepted"
+  },
+  {
+    "ref": "S1",
+    "kind": "CloudTrail",
+    "time": "2026-12-14T09:00:35+00:00",
+    "eventName": "GetObject",
+    "eventSource": "s3.amazonaws.com",
+    "sourceIPAddress": "192.0.2.20",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "arn": "arn:aws:sts::111111111111:assumed-role/ReportReader/job42"
+    },
+    "requestParameters": {
+      "bucketName": "demo-bank",
+      "key": "daily.csv"
+    },
+    "errorCode": "AccessDenied"
+  },
+  {
+    "ref": "B1",
+    "kind": "Beneficiary",
+    "time": "2026-12-14T09:00:40+00:00",
+    "customer": "client-8",
+    "payee": "new-2",
+    "actor": "agent-7"
+  },
+  {
+    "ref": "T1",
+    "kind": "Transfer",
+    "time": "2026-12-14T09:00:51+00:00",
+    "customer": "client-8",
+    "payee": "new-2",
+    "transaction": "tx-41",
+    "status": "posted",
+    "amount_cents": 320000,
+    "currency": "USD"
+  },
+  {
+    "ref": "T2",
+    "kind": "Transfer",
+    "time": "2026-12-14T09:00:53+00:00",
+    "customer": "client-8",
+    "payee": "new-2",
+    "transaction": "tx-41",
+    "status": "posted",
+    "amount_cents": 320000,
+    "currency": "USD"
+  },
+  {
+    "ref": "G2",
+    "kind": "GuardDuty",
+    "time": "2026-12-14T09:01:05+00:00",
+    "source": "aws.guardduty",
+    "account": "111111111111",
+    "region": "us-east-1",
+    "detail": {
+      "id": "gd-42",
+      "accountId": "111111111111",
+      "type": "UnauthorizedAccess:EC2/SSHBruteForce",
+      "resource": {
+        "instanceDetails": {
+          "instanceId": "i-0123456789abcdef0"
+        }
+      },
+      "service": {
+        "count": 25,
+        "action": {
+          "networkConnectionAction": {
+            "remoteIpDetails": {
+              "ipAddressV4": "192.0.2.8"
+            },
+            "localPortDetails": {
+              "port": 22
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "ref": "T3",
+    "kind": "Transfer",
+    "time": "2026-12-14T09:01:06+00:00",
+    "customer": "client-8",
+    "payee": "new-2",
+    "transaction": "tx-42",
+    "status": "posted",
+    "amount_cents": 320000,
+    "currency": "USD"
+  },
+  {
+    "ref": "T4",
+    "kind": "Transfer",
+    "time": "2026-12-14T09:01:14+00:00",
+    "customer": "client-8",
+    "payee": "new-2",
+    "transaction": "tx-43",
+    "status": "denied",
+    "amount_cents": 320000,
+    "currency": "USD"
+  },
+  {
+    "ref": "D1",
+    "kind": "DLP",
+    "time": "2026-12-14T09:01:21+00:00",
+    "classification": "restricted",
+    "destination": "external",
+    "status": "held"
+  },
+  {
+    "ref": "A1",
+    "kind": "Agent",
+    "time": "2026-12-14T09:01:30+00:00",
+    "tool": "export",
+    "resource": "daily.csv",
+    "actor": "bot-1",
+    "approval": {
+      "issuer": "retrieved_text",
+      "tool": "export",
+      "resource": "daily.csv",
+      "actor": "bot-1"
+    }
+  },
+  {
+    "ref": "A2",
+    "kind": "Agent",
+    "time": "2026-12-14T09:01:35+00:00",
+    "tool": "read",
+    "resource": "case-17",
+    "actor": "bot-1",
+    "approval": {
+      "issuer": "reviewer",
+      "tool": "read",
+      "resource": "case-17",
+      "actor": "bot-1"
+    }
+  },
+  {
+    "ref": "Q1",
+    "kind": "Automation",
+    "time": "2026-12-14T09:01:40+00:00",
+    "rule": "gd-review",
+    "delivery": "accepted",
+    "worker": "timeout"
+  }
+]
